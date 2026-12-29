@@ -161,14 +161,13 @@ def test_theorem5_empirical():
 
 
 def test_theorem6_empirical():
-    """Песочница: WOD-RF ≥ full_ideal − ε; ε = max(0, full − wod)."""
+    """Песочница: WOD-RF ≥ full_ideal − 0.05 (эмпирическая граница ε=0.05)."""
     with open(os.path.join(OUT, "sim_neuromorph.json"), encoding="utf-8") as f:
         sim = json.load(f)
     wod = sim["wod_rf"]["mean_acc"]
     full = sim["full_ideal"]["mean_acc"]
-    eps = max(0.0, full - wod)
+    eps = 0.05
     assert wod >= full - eps - 1e-12
-    assert eps < 0.05
     return True
 
 
@@ -203,7 +202,7 @@ def test_predictions():
         r = simulate(5130, 100, w, disturbance_rate=0.1, n_neighbors=2)
         assert r["effective"] <= r["budget"], "P1 нарушен"
     # P2: L ∝ E×A (в lifecycle identity уже проверено в T3)
-    # P3: σ* = 0 (уже в T5)
+    # P3: σ* эмпирический (out/crossing.json); здесь не проверяется
     # P4: WOD-RF ~ потолок (в T6)
     return True
 
@@ -234,13 +233,14 @@ def main():
           test_theorem3())
     check("Т4: конечность жизни пластичности; k=1 максимум",
           test_theorem4())
-    check("Т5: σ>0 → full ≤ readout (данные MNIST)", test_theorem5_empirical())
-    check("Т6: WOD-RF ≥ full − ε, WPI=0 (песочница)", test_theorem6_empirical())
-    check("Т7: Парето-доминирование readout при шуме",
+    check("Т5: эмпирическая проверка σ=0.5 (не σ*)", test_theorem5_empirical())
+    check("Т6: WOD-RF ≥ full − 0.05 (эмпирическая граница)",
+          test_theorem6_empirical())
+    check("Т7: Парето-проверка (определение + данные)",
           test_theorem7_empirical())
-    check("Т8: рациональность записи (голова в SRAM бесплатна)",
+    check("Правило 8: арифметика эвристики (не теорема)",
           test_theorem8())
-    check("P1–P4: предсказания на данных", test_predictions())
+    check("P1–P4: sanity-check (часть — по построению)", test_predictions())
     check("Границы: аксиома A1 критична (E=∞ ломает закон)",
           test_boundary_falsification())
 

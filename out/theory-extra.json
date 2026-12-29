@@ -1,0 +1,114 @@
+{
+  "n_ok": 2,
+  "n_total": 2,
+  "results": [
+    {
+      "name": "T14: тождество риска, порог sigma*, анизотропия, посылка T5",
+      "ok": true
+    },
+    {
+      "name": "T15: Чернов/Кантелли, равные p, p=1, энергия",
+      "ok": true
+    }
+  ],
+  "t14": {
+    "d": 6,
+    "R_F": 0.0012500000000000002,
+    "R_R": 0.0072000000000000015,
+    "tr_Sigma": 12.719552429001908,
+    "sigma_star": 0.030587048083247418,
+    "sigma_star_sq": 0.0009355675104468896,
+    "max_rel_error_identity": 0.0009888921140808749,
+    "monotone_in_sigma2": true,
+    "anisotropic_tr_C_Sigma": 13.798276826138967,
+    "anisotropic_sigma_star_sq": 0.0008624265297719686,
+    "anisotropic_empirical": 0.0145201413113554,
+    "anisotropic_theory": 0.014637500000000001,
+    "t5_premise_equivalent": true,
+    "sign_matches_threshold": true
+  },
+  "t15": {
+    "E": [
+      20.0,
+      30.0,
+      40.0,
+      50.0
+    ],
+    "p": [
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "trials": 30000,
+    "mu": 181.74603174603175,
+    "var": 59.26240866717057,
+    "sd": 7.698208146521537,
+    "upper_tail_rows": [
+      {
+        "k": 0.5,
+        "threshold": 186,
+        "empirical_tail": 0.30316666666666664,
+        "chernoff_bound": 0.864064258643085,
+        "cantelli_bound": 0.766073414724308,
+        "bound_valid": true
+      },
+      {
+        "k": 1.0,
+        "threshold": 190,
+        "empirical_tail": 0.15516666666666667,
+        "chernoff_bound": 0.5892249837390008,
+        "cantelli_bound": 0.46520309525575415,
+        "bound_valid": true
+      },
+      {
+        "k": 2.0,
+        "threshold": 198,
+        "empirical_tail": 0.025933333333333333,
+        "chernoff_bound": 0.1485028602712627,
+        "cantelli_bound": 0.1832174848115558,
+        "bound_valid": true
+      },
+      {
+        "k": 3.0,
+        "threshold": 205,
+        "empirical_tail": 0.0031333333333333335,
+        "chernoff_bound": 0.025195374238500413,
+        "cantelli_bound": 0.09876912579062017,
+        "bound_valid": true
+      }
+    ],
+    "lower_tail_rows": [
+      {
+        "k": 1.0,
+        "threshold": 174,
+        "empirical_tail": 0.1717,
+        "chernoff_bound": 0.575446535859201,
+        "cantelli_bound": 0.49690349662463695,
+        "bound_valid": true
+      },
+      {
+        "k": 2.0,
+        "threshold": 166,
+        "empirical_tail": 0.014666666666666666,
+        "chernoff_bound": 0.07935767050850591,
+        "cantelli_bound": 0.1929115340121785,
+        "bound_valid": true
+      }
+    ],
+    "equal_p_closed_form_lambda_ok": true,
+    "p1_exact_ok": true,
+    "energy": {
+      "e_success": 1e-12,
+      "e_fail": 2e-13,
+      "e_verify": 5e-14,
+      "mean_theory": 1.5743650793650794e-10,
+      "mean_empirical": 1.57449425e-10,
+      "mean_ok": true,
+      "tail_threshold_T": 198,
+      "tail_empirical": 0.025933333333333333,
+      "tail_chernoff_bound": 0.1485028602712627,
+      "tail_ok": true
+    }
+  }
+}

@@ -49,6 +49,7 @@
       "acc": 0.4255
     }
   ],
-  "crossing_sigma": 0.0,
+  "crossing_sigma": 0.0056,
+  "note": "interpolated from saved rows; rerun crossing.py with data/mnist.npz to refresh SIGMAS 0.001/0.01",
   "seconds": 11.3
 }

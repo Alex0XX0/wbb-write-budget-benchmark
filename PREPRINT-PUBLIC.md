@@ -24,8 +24,10 @@ plasticity, readout-only adaptation (WPI = 0), and a new hybrid we call
 datasets, class-incremental (FSCIL), real neuromorphic speech (SHD), event-
 based gesture emulation, and a cell-accurate NVM model (partial writes,
 stuck-at, accumulated write noise, hidden neighbor disturbance), full
-plasticity buys at most ≈0.5 percentage points over a readout-only head and
-loses that lead under any realistic write noise; its price is dozens to
+plasticity buys at most ≈0.5 percentage points over a readout-only head on
+our standard MNIST/Fashion runs (one cell-accurate stress test reaches
++3.7 pp, so this is not universal) and loses the lead under realistic write
+noise; its price is dozens to
 thousands of writes per inference and a lifetime bounded by months-to-years
 on FeFET/RRAM as opposed to unbounded lifetime at WPI = 0. We further show
 that the readout-only policy closes the FSCIL gap when trained on a small
@@ -82,8 +84,9 @@ the literature we surveyed).
 extractor plus a small linear head — achieves (nearly) the accuracy of full
 in-memory plasticity at WPI = 0, is immune to write noise, has unbounded
 lifetime, and closes the class-incremental gap with a tiny SRAM replay
-buffer. Full plasticity is, in every experiment we ran, either equal,
+buffer. Full plasticity is, in most experiments we ran, either equal,
 marginally better (+≤0.5 pp) under zero noise, or catastrophically worse
+(exception: the cell-accurate stress test `cell_advanced`, +3.7 pp)
 under realistic noise — at a cost in writes per inference that is not
 sustainable for a device meant to live years.
 
@@ -152,7 +155,7 @@ total_effective_writes = explicit + hidden ≤ N_cells × endurance
 
 ### 2.4 Formal status and verification
 
-The full axiomatic development (axioms A1–A5, Theorems 1–8 with proofs,
+The full axiomatic development (axioms A1–A6, Theorems 1–15 with proofs,
 corollaries C1–C4, predictions P1–P4, explicit boundary conditions) is given
 in a companion technical report. In brief:
 
@@ -162,10 +165,10 @@ in a companion technical report. In brief:
 - **Theorems 5–8** are empirical-theoretical: they depend on measurable
   constants (write-noise threshold σ\*, the unrecoverable gap ε, write cost
   c_write), exactly as physical laws depend on measured constants.
-- **Numerical verification**: an independent verifier checks the theorems
-  from scratch on random and extreme configurations — **23/23 checks pass**,
-  including falsification runs that break each axiom and show the law failing
-  exactly where the axiom is violated.
+- **Numerical verification**: `formal_tests.py` runs 10 numerical/empirical
+  checks (some read cached `out/*.json`, and T6 uses a fixed empirical
+  ε=0.05); a boundary test breaks A1 and shows the law failing. It is not an
+  independent from-scratch proof; Dafny/Z3/TLA+ provide the formal layer.
 - **External audit**: the invariant is additionally checked by tools outside
   our own test suite — an SMT solver (Z3) proves that no transition exceeds
   the budget (UNSAT on violation), and a property-based generator
@@ -188,17 +191,18 @@ Appendix A.
 | Task | Policy | mean acc | σ | WPI |
 |---|---|---|---|---|
 | MNIST | **readout_only** | 0.6431 | 0.008 | **0** |
-| MNIST | full σ=0 | 0.6486 | 0.008 | 0.05 |
-| MNIST | full σ=0.5 | 0.4971 | 0.014 | 0.05 |
+| MNIST | full σ=0 | 0.6486 | 0.008 | 256.5 |
+| MNIST | full σ=0.5 | 0.4971 | 0.014 | 256.5 |
 | Fashion | **readout_only** | 0.6899 | 0.005 | **0** |
-| Fashion | full σ=0 | 0.6974 | 0.008 | 0.05 |
-| Fashion | full σ=0.5 | 0.5331 | 0.031 | 0.05 |
+| Fashion | full σ=0 | 0.6974 | 0.008 | 256.5 |
+| Fashion | full σ=0.5 | 0.5331 | 0.031 | 256.5 |
 
-Paired t-tests: full σ=0 is *statistically better* but by only 0.0055
-(t = −7.8/−4.3); full σ=0.5 loses 0.15–0.16 (t = 29/16). Best case for
-plasticity (σ=0, endurance=1e6, 4000 examples): **Δ = 0.00 pp** at WPI=0.5.
-Crossing point: **σ\* = 0.0** — any nonzero write noise makes plasticity
-strictly worse.
+Paired t-tests (exact, df=9): full σ=0 is *statistically better* but by only
+0.0055 (t = −7.82, p=2.65e-5 MNIST; t = −4.30, p=1.995e-3 Fashion);
+full σ=0.5 loses 0.15–0.16 (t = 29.3/16.1). Best case for plasticity
+(σ=0, endurance=1e6, 4000 examples): **Δ = 0.00 pp** at WPI=0.5.
+Crossing point: **σ\* ≈ 0.0056** (linear interpolation of saved rows;
+rerun needs `data/mnist.npz`); at σ ≥ 0.05 plasticity is strictly worse.
 
 ### 3.2 Full-network retraining (different models, different memory)
 
@@ -240,12 +244,16 @@ Effective writes exceed nominal writes; readout-only has zero hidden writes.
 
 ### 3.5 BCL map — accuracy under an imposed write budget
 
-| Budget L | readout | full σ=0 | full σ=0.5 | wod_rf |
+| Budget L | readout | full | wod_rf | best |
 |---|---|---|---|---|
-| 0 | 0.6431 | 0.6486 | 0.4971 | 0.6131 |
-| 1000 | 0.6431 | 0.6486 | 0.4971 | 0.6131 |
-| 5140 | 0.6431 | 0.6486 | 0.4971 | 0.5195 |
-| 100000 | 0.6431 | 0.6486 | 0.4971 | 0.5195 |
+| 0 | 0.1885 | 0.1885 | 0.1885 | readout_only |
+| 1000 | 0.1885 | 0.1889 | **0.2334** | wod_rf |
+| 5140 | 0.1885 | 0.1903 | **0.4195** | wod_rf |
+| 100000 | 0.1885 | 0.2242 | **0.4195** | wod_rf |
+| 1028000 | 0.1885 | **0.5550** | 0.4195 | full |
+
+Values are from `out/bcl_map.json` (wod_fallback protocol, 0→10px stream;
+not directly comparable to `stats.json`).
 
 ### 3.6 WOD-RF: write-on-demand, readout-fallback
 
@@ -378,9 +386,9 @@ regenerable with a single pipeline. Data sources and integrity:
 
 | Dataset | Source | Integrity |
 |---|---|---|
-| MNIST | raw IDX → NPZ | checksummed |
-| Fashion-MNIST | raw IDX → NPZ | checksummed |
-| SHD | zenkelab.org (official) | md5-verified |
+| MNIST | raw IDX → NPZ | not bundled; user-supplied |
+| Fashion-MNIST | raw IDX → NPZ | not bundled; user-supplied |
+| SHD | zenkelab.org (official) | not bundled; user-supplied |
 | DVS-Gesture | emulated (real files not public) | — |
 
 Core commands:

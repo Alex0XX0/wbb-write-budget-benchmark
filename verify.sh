@@ -9,6 +9,15 @@ echo "=============================================================="
 echo " WBB · IRONCLAD VERIFY"
 echo "=============================================================="
 
+# 0. Манифест (без .git; пересобирать после правок)
+echo "[0/9] MANIFEST"
+if ! sha256sum -c MANIFEST.sha256 >/tmp/wbb_manifest.log 2>&1; then
+  echo "  FAIL: MANIFEST"
+  grep -v ': OK' /tmp/wbb_manifest.log | head -10
+  exit 1
+fi
+echo "  OK: $(wc -l < MANIFEST.sha256) files"
+
 # 1. Dafny
 if ! command -v dafny >/dev/null 2>&1; then
   echo "[setup] Dafny не найден — ставлю через dotnet tool"

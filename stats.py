@@ -168,8 +168,8 @@ def run_one_task(path, n_seeds):
             "readout_only": round(acc_ro, 4),
             "full_noise0": round(acc_full0, 4),
             "full_noise05": round(acc_full5, 4),
-            "writes": wpc,
-            "wpi": round(wpc / len(Rte_s_all), 6),
+            "writes": wpc * P,
+            "wpi": round(wpc * P / len(Rte_s_all), 6),
         })
     return rows, P
 
@@ -194,9 +194,13 @@ def paired_ttest(a, b):
     if sd == 0:
         return float("inf"), 0.0
     t = md / (sd / np.sqrt(n))
-    # двусторонний p по нормальному приближению (n>=10)
-    from math import erf
-    p = 2 * (1 - 0.5 * (1 + erf(abs(t) / np.sqrt(2))))
+    # точный двусторонний p по t-распределению (df = n-1); fallback — нормальное
+    try:
+        from scipy.stats import t as _tdist
+        p = float(2.0 * _tdist.sf(abs(t), n - 1))
+    except Exception:
+        from math import erf
+        p = 2 * (1 - 0.5 * (1 + erf(abs(t) / np.sqrt(2))))
     return t, p
 
 

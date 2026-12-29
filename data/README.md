@@ -42,3 +42,5 @@ The `.cir` files under `spice/openvaf/` reference `data/jart-test/*.osdi` and
 See `spice/openvaf/README.md` for building/running the compact models.
 
 Datasets retain their original licenses; they are not redistributed here.
+No dataset checksums are currently shipped: add SHA-256 hashes for the
+user-supplied `.npz` files before claiming checksum-verified reproducibility.
