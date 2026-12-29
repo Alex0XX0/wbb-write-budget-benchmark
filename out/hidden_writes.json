@@ -1,0 +1,56 @@
+{
+  "N": 5130,
+  "E": 100,
+  "disturbance_rate": 0.1,
+  "n_neighbors": 2,
+  "rows": [
+    {
+      "explicit_writes": 0,
+      "bu_no_disturbance": 0.0,
+      "bu_with_disturbance": 0.0,
+      "hidden": 0,
+      "dead_no_disturbance": 0.0,
+      "dead_with_disturbance": 0.0
+    },
+    {
+      "explicit_writes": 100,
+      "bu_no_disturbance": 0.0002,
+      "bu_with_disturbance": 0.0002,
+      "hidden": 20,
+      "dead_no_disturbance": 0.0,
+      "dead_with_disturbance": 0.0
+    },
+    {
+      "explicit_writes": 1000,
+      "bu_no_disturbance": 0.0019,
+      "bu_with_disturbance": 0.0023,
+      "hidden": 200,
+      "dead_no_disturbance": 0.0,
+      "dead_with_disturbance": 0.0
+    },
+    {
+      "explicit_writes": 10000,
+      "bu_no_disturbance": 0.0195,
+      "bu_with_disturbance": 0.0234,
+      "hidden": 1999,
+      "dead_no_disturbance": 0.0,
+      "dead_with_disturbance": 0.0
+    },
+    {
+      "explicit_writes": 100000,
+      "bu_no_disturbance": 0.1948,
+      "bu_with_disturbance": 0.2338,
+      "hidden": 19988,
+      "dead_no_disturbance": 0.0,
+      "dead_with_disturbance": 0.0
+    },
+    {
+      "explicit_writes": 640000,
+      "bu_no_disturbance": 0.944,
+      "bu_with_disturbance": 0.9845,
+      "hidden": 127922,
+      "dead_no_disturbance": 0.7415,
+      "dead_with_disturbance": 0.9062
+    }
+  ]
+}

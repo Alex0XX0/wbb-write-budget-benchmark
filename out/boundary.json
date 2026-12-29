@@ -1,0 +1,69 @@
+{
+  "clean_acc": 0.872,
+  "n_adapt": 1000,
+  "shift": [
+    {
+      "dx": 0,
+      "frozen": 0.497,
+      "readout": 0.7695
+    },
+    {
+      "dx": 2,
+      "frozen": 0.3405,
+      "readout": 0.7875
+    },
+    {
+      "dx": 4,
+      "frozen": 0.1675,
+      "readout": 0.7925
+    },
+    {
+      "dx": 6,
+      "frozen": 0.114,
+      "readout": 0.7925
+    },
+    {
+      "dx": 8,
+      "frozen": 0.1565,
+      "readout": 0.775
+    },
+    {
+      "dx": 10,
+      "frozen": 0.1515,
+      "readout": 0.772
+    },
+    {
+      "dx": 12,
+      "frozen": 0.156,
+      "readout": 0.793
+    }
+  ],
+  "rotate": [
+    {
+      "angle": 0,
+      "frozen": 0.87,
+      "readout": 0.824
+    },
+    {
+      "angle": 5,
+      "frozen": 0.8115,
+      "readout": 0.817
+    },
+    {
+      "angle": 10,
+      "frozen": 0.776,
+      "readout": 0.8175
+    },
+    {
+      "angle": 20,
+      "frozen": 0.6155,
+      "readout": 0.809
+    },
+    {
+      "angle": 30,
+      "frozen": 0.464,
+      "readout": 0.814
+    }
+  ],
+  "seconds": 163.7
+}

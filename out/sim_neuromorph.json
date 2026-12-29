@@ -1,0 +1,60 @@
+{
+  "readout_only": {
+    "mean_acc": 0.2982,
+    "acc_vs_full_ideal_pct": 46.7,
+    "writes": 0,
+    "explicit": 0,
+    "hidden": 0,
+    "wpi": 0.0,
+    "bu": 0.0,
+    "dead_fraction": 0.0,
+    "triggers": 0,
+    "adapt_count": 1
+  },
+  "wod_rf": {
+    "mean_acc": 0.677,
+    "acc_vs_full_ideal_pct": 106.0,
+    "writes": 0,
+    "explicit": 0,
+    "hidden": 0,
+    "wpi": 0.0,
+    "bu": 0.0,
+    "dead_fraction": 0.0,
+    "triggers": 4,
+    "adapt_count": 5
+  },
+  "full": {
+    "mean_acc": 0.6389,
+    "acc_vs_full_ideal_pct": 100.0,
+    "writes": 6946,
+    "explicit": 5791,
+    "hidden": 1155,
+    "wpi": 0.6946,
+    "bu": 0.0543,
+    "dead_fraction": 0.0,
+    "triggers": 0,
+    "adapt_count": 6
+  },
+  "full_ideal": {
+    "mean_acc": 0.6386,
+    "acc_vs_full_ideal_pct": 100.0,
+    "writes": 6889,
+    "explicit": 5742,
+    "hidden": 1147,
+    "wpi": 0.6889,
+    "bu": 0.0538,
+    "dead_fraction": 0.0,
+    "triggers": 0,
+    "adapt_count": 6
+  },
+  "params": {
+    "H": 128,
+    "T": 8,
+    "days": 50,
+    "daily": 200,
+    "n_inf_total": 10000,
+    "n_readout": 1290,
+    "nvm_endurance": 100,
+    "nvm_sigma": 0.2
+  }
+}

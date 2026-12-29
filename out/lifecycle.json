@@ -1,0 +1,129 @@
+{
+  "n_readout": 5130,
+  "table": {
+    "каждый 1000 инф": {
+      "RRAM 1e4": {
+        "deterministic": 10000000.0,
+        "mc_mean": 1580135.5,
+        "mc_median": 1595829.0,
+        "mc_p5": 1168853.6
+      },
+      "RRAM 1e5": {
+        "deterministic": 100000000.0,
+        "mc_mean": 15801355.4,
+        "mc_median": 15958289.8,
+        "mc_p5": 11688535.6
+      },
+      "FeFET 1e4": {
+        "deterministic": 10000000.0,
+        "mc_mean": 1580135.5,
+        "mc_median": 1595829.0,
+        "mc_p5": 1168853.6
+      },
+      "FeFET 1e5": {
+        "deterministic": 100000000.0,
+        "mc_mean": 15801355.4,
+        "mc_median": 15958289.8,
+        "mc_p5": 11688535.6
+      },
+      "PCM 1e8": {
+        "deterministic": 100000000000.0,
+        "mc_mean": 15801355361.2,
+        "mc_median": 15958289825.4,
+        "mc_p5": 11688535561.6
+      },
+      "MRAM 1e12": {
+        "deterministic": 1000000000000000.0,
+        "mc_mean": 158013553611986.4,
+        "mc_median": 159582898253890.8,
+        "mc_p5": 116885355616351.0
+      }
+    },
+    "каждый 100 инф": {
+      "RRAM 1e4": {
+        "deterministic": 1000000.0,
+        "mc_mean": 158013.6,
+        "mc_median": 159582.9,
+        "mc_p5": 116885.4
+      },
+      "RRAM 1e5": {
+        "deterministic": 10000000.0,
+        "mc_mean": 1580135.5,
+        "mc_median": 1595829.0,
+        "mc_p5": 1168853.6
+      },
+      "FeFET 1e4": {
+        "deterministic": 1000000.0,
+        "mc_mean": 158013.6,
+        "mc_median": 159582.9,
+        "mc_p5": 116885.4
+      },
+      "FeFET 1e5": {
+        "deterministic": 10000000.0,
+        "mc_mean": 1580135.5,
+        "mc_median": 1595829.0,
+        "mc_p5": 1168853.6
+      },
+      "PCM 1e8": {
+        "deterministic": 10000000000.0,
+        "mc_mean": 1580135536.1,
+        "mc_median": 1595828982.5,
+        "mc_p5": 1168853556.2
+      },
+      "MRAM 1e12": {
+        "deterministic": 100000000000000.0,
+        "mc_mean": 15801355361198.6,
+        "mc_median": 15958289825389.1,
+        "mc_p5": 11688535561635.1
+      }
+    },
+    "каждый 10 инф": {
+      "RRAM 1e4": {
+        "deterministic": 100000.0,
+        "mc_mean": 15801.4,
+        "mc_median": 15958.3,
+        "mc_p5": 11688.5
+      },
+      "RRAM 1e5": {
+        "deterministic": 1000000.0,
+        "mc_mean": 158013.6,
+        "mc_median": 159582.9,
+        "mc_p5": 116885.4
+      },
+      "FeFET 1e4": {
+        "deterministic": 100000.0,
+        "mc_mean": 15801.4,
+        "mc_median": 15958.3,
+        "mc_p5": 11688.5
+      },
+      "FeFET 1e5": {
+        "deterministic": 1000000.0,
+        "mc_mean": 158013.6,
+        "mc_median": 159582.9,
+        "mc_p5": 116885.4
+      },
+      "PCM 1e8": {
+        "deterministic": 1000000000.0,
+        "mc_mean": 158013553.6,
+        "mc_median": 159582898.3,
+        "mc_p5": 116885355.6
+      },
+      "MRAM 1e12": {
+        "deterministic": 10000000000000.0,
+        "mc_mean": 1580135536119.9,
+        "mc_median": 1595828982538.9,
+        "mc_p5": 1168853556163.5
+      }
+    }
+  },
+  "readout_only": "inf",
+  "key_case": {
+    "endurance": 100000.0,
+    "adapt_every": 1000,
+    "lifetime_inf": 100000000.0,
+    "lifetime_days": 100000.0,
+    "lifetime_years": 273.972602739726,
+    "write_energy_full_j": 0.000513,
+    "write_energy_readout_j": 0.0
+  }
+}

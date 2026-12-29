@@ -1,0 +1,9 @@
+{
+  "acc_readout_only": 0.7955,
+  "acc_full_fair_cell": 0.8325,
+  "acc_full_ideal_cell": 0.7925,
+  "writes_fair": 541731,
+  "writes_ideal": 602112,
+  "mantra_holds": false,
+  "seconds": 95.0
+}

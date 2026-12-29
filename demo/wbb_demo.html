@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>WBB · демо закона бюджета записи</title>
+<style>
+  :root{--bg:#0b0d12;--panel:#141821;--ink:#eef0f5;--muted:#9aa3b2;--acc:#78c4d2;--bad:#e5484d;--good:#4cc38a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:24px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);margin-bottom:20px}
+  .wrap{display:grid;grid-template-columns:280px 1fr;gap:20px;max-width:1100px}
+  .panel{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:16px}
+  label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}
+  input[type=range]{width:100%}
+  select,button{width:100%;padding:8px;border-radius:8px;border:1px solid #ffffff22;background:#0f131a;color:var(--ink)}
+  button{margin-top:14px;background:var(--acc);color:#071018;font-weight:600;cursor:pointer}
+  .stat{display:flex;justify-content:space-between;margin:6px 0;font-variant-numeric:tabular-nums}
+  .stat b{font-weight:600}
+  canvas{width:100%;height:auto;display:block}
+  .note{color:var(--muted);font-size:12px;margin-top:12px}
+  .mode{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>WBB · закон бюджета записи</h1>
+<div class="sub">Иллюстрация: попытки записи могут быть любыми, успешные — не больше N×E. При исчерпании — fallback.</div>
+<div class="wrap">
+  <div class="panel">
+    <label>Ячеек N: <b id="nv">16</b></label>
+    <input id="n" type="range" min="4" max="64" value="16" step="4">
+    <label>Ресурс E: <b id="ev">4</b></label>
+    <input id="e" type="range" min="1" max="20" value="4" step="1">
+    <label>Политика</label>
+    <select id="p">
+      <option value="wodrf">WOD-RF (писать по необходимости + fallback)</option>
+      <option value="full">Full (писать всегда)</option>
+      <option value="random">Random (30 % попыток)</option>
+      <option value="wear">Wear leveling (минимум износа)</option>
+      <option value="readout">Readout-only (не писать)</option>
+    </select>
+    <button id="run">Запустить 5000 попыток</button>
+    <div class="stat"><span>Попыток</span><b id="att">0</b></div>
+    <div class="stat"><span>Успешных записей</span><b id="tot">0</b></div>
+    <div class="stat"><span>Бюджет</span><b id="cap">0</b></div>
+    <div class="stat"><span>Режим</span><b id="mode">—</b></div>
+    <div class="stat"><span>Мёртвых ячеек</span><b id="dead">0</b></div>
+    <div class="note">Демо закона, не бенчмарк точности. Все числа считаются в браузере.</div>
+  </div>
+  <div class="panel">
+    <canvas id="c" width="760" height="460"></canvas>
+    <canvas id="h" width="760" height="120" style="margin-top:10px"></canvas>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const n=$('n'), e=$('e'), p=$('p');
+function updLabels(){ $('nv').textContent=n.value; $('ev').textContent=e.value; }
+n.oninput=e.oninput=updLabels; updLabels();
+
+function run(){
+  const N=+n.value, E=+e.value, pol=p.value, ATT=5000;
+  const cnt=new Array(N).fill(0); let total=0, attempts=0, mode='learn';
+  const cap=N*E;
+  for(let k=0;k<ATT;k++){
+    attempts++;
+    if(pol==='readout') continue;
+    if(pol==='wodrf' && total>=Math.floor(cap*0.8)){ mode='fallback'; continue; }
+    let i;
+    if(pol==='full') i=Math.floor(Math.random()*N);
+    else if(pol==='random'){ if(Math.random()>0.3) continue; i=Math.floor(Math.random()*N); }
+    else { // wear / wodrf: минимальный износ
+      let m=Infinity; i=0;
+      for(let j=0;j<N;j++){ if(cnt[j]<m){m=cnt[j]; i=j;} }
+    }
+    if(cnt[i]<E){ cnt[i]++; total++; }
+    if(total>=cap) mode='fallback';
+  }
+  $('att').textContent=attempts.toLocaleString('ru');
+  $('tot').textContent=total.toLocaleString('ru');
+  $('cap').textContent=cap.toLocaleString('ru');
+  $('dead').textContent=cnt.filter(x=>x>=E).length;
+  $('mode').innerHTML = mode==='fallback'
+    ? '<span class="mode" style="background:#e5484d22;color:#e5484d">fallback</span>'
+    : '<span class="mode" style="background:#4cc38a22;color:#4cc38a">learn</span>';
+  drawBar(total,cap); drawHeat(cnt,N,E);
+}
+
+function drawBar(total,cap){
+  const c=$('c'), x=c.getContext('2d'), W=c.width, H=c.height;
+  x.clearRect(0,0,W,H);
+  x.fillStyle='#0f131a'; x.fillRect(0,0,W,H);
+  const pad=40, bw=W-2*pad, bh=46, y=H/2-bh/2;
+  x.fillStyle='#1c2230'; x.fillRect(pad,y,bw,bh);
+  const frac=cap?total/cap:0;
+  x.fillStyle=frac>=1?'#e5484d':'#78c4d2'; x.fillRect(pad,y,bw*frac,bh);
+  x.strokeStyle='#ffffff22'; x.strokeRect(pad,y,bw,bh);
+  x.fillStyle='#eef0f5'; x.font='16px system-ui';
+  x.fillText('Успешные записи: '+total+' / '+cap, pad, y-14);
+  x.fillStyle='#9aa3b2'; x.font='13px system-ui';
+  x.fillText('Попытки могут быть любыми; ограничены только успешные переходы.', pad, y+bh+24);
+}
+
+function drawHeat(cnt,N,E){
+  const c=$('h'), x=c.getContext('2d'), W=c.width, H=c.height;
+  x.clearRect(0,0,W,H); x.fillStyle='#0f131a'; x.fillRect(0,0,W,H);
+  const cols=Math.ceil(Math.sqrt(N)), rows=Math.ceil(N/cols);
+  const cw=Math.min(28,(W-20)/cols), ch=Math.min(24,(H-20)/rows);
+  for(let i=0;i<N;i++){
+    const r=Math.floor(i/cols), q=i%cols;
+    const f=cnt[i]/E;
+    const col=`rgb(${Math.round(20+215*f)},${Math.round(30+80*(1-f))},${Math.round(40+70*(1-f))})`;
+    x.fillStyle=col; x.fillRect(10+q*cw, 10+r*ch, cw-3, ch-3);
+  }
+  x.fillStyle='#9aa3b2'; x.font='12px system-ui';
+  x.fillText('Износ ячеек: синий — 0, красный — E', 10, H-4);
+}
+$('run').onclick=run; run();
+</script>
+</body>
+</html>

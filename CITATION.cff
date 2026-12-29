@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "WBB: Write-Budget Benchmark for Neuromorphic Learning"
+type: software
+authors:
+  - name: "WBB contributors"
+version: "0.1.0"
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/Alex0XX0/wbb-write-budget-benchmark"
+abstract: >-
+  A reproducible benchmark and formal-verification package for the write-budget
+  law of neuromorphic learning: successful writes are bounded by the sum of
+  per-cell endurance, with a fallback to a digital readout when the budget is
+  exhausted.
+keywords:
+  - neuromorphic computing
+  - memristor
+  - RRAM
+  - write endurance
+  - formal verification
+  - Dafny
+  - TLA+

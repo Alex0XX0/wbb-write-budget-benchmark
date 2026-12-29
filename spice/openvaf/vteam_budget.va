@@ -1,0 +1,108 @@
+// vteam_budget: VTEAM memristor + write-budget invariant in Verilog-A
+// ============================================================================
+// Базовая динамика: VTEAM (Kvatinsky et al., IEEE TCAS-II 2015).
+// ДОБАВЛЕНО (наше, в публичных моделях такого нет):
+//   - endurance E и счётчик бюджетных записей cnt;
+//   - ЗАКОН БЮДЖЕТА ЗАПИСИ как инвариант модели: каждая ячейка записывается не
+//     более E раз; при cnt >= E иттегирование состояния замораживается
+//     (ЗАЛИПАНИЕ), readout (чтение) бюджет не тратит;
+//   - единица записи = один write-импульс длительностью T_write с
+//     напряжением выше v_set.
+//
+// Механика под OpenVAF 23.5 (только @(initial_step) + idt, НЕТ cross/timer,
+// НЕТ персистентных локалов): и w, и cnt — интеграторы. Производная cnt
+// нормирована: пока идёт write-импульс (v > v_set) и ячейка жива (cnt < E),
+// dcnt_dt = 1/T_write, т.е. за импульс длиной T_write cnt вырастает РОВНО
+// на 1. При cnt >= E вклад в dwdt обнуляется (состояние не меняется —
+// ячейка залипла), dcnt_dt = 0 (бюджет исчерпан, записи игнорируются).
+//
+// Порты: p, n — мемристор; b — probe выход счётчика cnt (для верификации
+// в тестах одиночной ячейки; в массиве не подключается).
+//
+// СЛЕДСТВИЕ: для массива N ячеек total_writes <= N*E (write-budget law).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module vteam_budget(p, n, b);
+  inout p, n, b;
+  electrical p, n, b;
+
+  // --- параметры VTEAM (по статье, табл. I) ---
+  parameter real v_on  = 0.5;     // порог включения [V]
+  parameter real v_off = -0.15;   // порог выключения [V]
+  parameter real r_on  = 50;      // LRS [Ohm]
+  parameter real r_off = 10k;     // HRS [Ohm]
+  parameter real w_on  = 0;       // нижняя граница w [m]
+  parameter real w_off = 3n;      // верхняя граница w [m]
+  parameter real k_on  = -10;     // скорость ON [m/s]
+  parameter real k_off = 1e-4;    // скорость OFF [m/s]
+  parameter real alpha_on  = 1;   // экспонента ON
+  parameter real alpha_off = 1;   // экспонента OFF
+  parameter real w_init = 1.5n;   // начальное состояние [m]
+
+  // --- параметры бюджета (write-budget) ---
+  parameter integer E = 5;        // endurance: максимум записей на ячейку
+  parameter real v_set = 0.45;    // порог записи [V]
+  parameter real T_write = 0.1;   // длительность одного write-импульса [s]
+                                  // (нормировка счётчика: cnt += 1 за T_write)
+
+  // --- внутренние переменные состояния (интеграторы) ---
+  real w;       // ширина проводящего филамента [m]
+  real dwdt;    // производная w
+  real cnt;     // счётчик фактических записей (REAL, из-за idt)
+  real dcnt_dt; // производная счётчика
+  real r;       // резистивное состояние [Ohm]
+
+  real v;       // напряжение на приборе
+
+  analog begin
+    @(initial_step) begin
+      w = w_init;
+      cnt = 0.0;
+    end
+
+    v = V(p, n);
+
+    // --- бюджет: нормированная скорость счётчика ---
+    // write-импульс: v > v_set. Живая ячейка: cnt < E.
+    if (v > v_set && cnt < E) begin
+      dcnt_dt = 1.0 / T_write;
+    end else begin
+      dcnt_dt = 0.0;
+    end
+    cnt = idt(dcnt_dt, 0.0);
+    // ЖЁСТКИЙ ЗАЖИМ: залипание ровно на E (интегратор может перелететь
+    // на один шаг, возвращаем к границе; следующее условие cnt<E отсечёт
+    // дальнейшие записи).
+    if (cnt > E) cnt = E;
+
+    // --- физика VTEAM: если ячейка залипла (cnt >= E), состояние не
+    //     меняется — попытки записи дальше игнорируются ---
+    if (cnt < E) begin
+      if (v > v_on) begin
+        dwdt = k_on * pow((v / v_on - 1.0), alpha_on) * (w_off - w) / (w_off - w_on);
+      end else if (v < v_off) begin
+        dwdt = k_off * pow((v / v_off - 1.0), alpha_off) * (w - w_on) / (w_off - w_on);
+      end else begin
+        dwdt = 0;
+      end
+    end else begin
+      dwdt = 0;   // ЗАЛИПАНИЕ: состояние заморожено навсегда
+    end
+
+    w = idt(dwdt, w_init);
+
+    if (w < w_on)  w = w_on;
+    if (w > w_off) w = w_off;
+
+    // --- мемристивное сопротивление ---
+    r = r_on + (r_off - r_on) * (w - w_on) / (w_off - w_on);
+
+    // --- ток (readout дешёвый: он только читает R(w), бюджет не трогает) ---
+    I(p, n) <+ v / r;
+
+    // --- probe счётчика на узел b ---
+    V(b) <+ cnt;
+  end
+endmodule

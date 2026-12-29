@@ -1,0 +1,124 @@
+{
+  "e_R": 0.6732,
+  "acc": {
+    "frozen": 0.231,
+    "readout": 0.643,
+    "ceiling": 0.843
+  },
+  "L": 0.612,
+  "p": 0.1,
+  "rows": [
+    {
+      "cost_write": 0.0,
+      "noise_penalty": 0.0,
+      "benefit": 0.02,
+      "cost": 0.0,
+      "write_pays": true
+    },
+    {
+      "cost_write": 0.0,
+      "noise_penalty": 0.1,
+      "benefit": 0.02,
+      "cost": 0.0,
+      "write_pays": true
+    },
+    {
+      "cost_write": 0.0,
+      "noise_penalty": 0.5,
+      "benefit": 0.02,
+      "cost": 0.0,
+      "write_pays": true
+    },
+    {
+      "cost_write": 0.0,
+      "noise_penalty": 1.0,
+      "benefit": 0.02,
+      "cost": 0.0,
+      "write_pays": true
+    },
+    {
+      "cost_write": 1.0,
+      "noise_penalty": 0.0,
+      "benefit": 0.02,
+      "cost": 1.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 1.0,
+      "noise_penalty": 0.1,
+      "benefit": 0.02,
+      "cost": 1.1,
+      "write_pays": false
+    },
+    {
+      "cost_write": 1.0,
+      "noise_penalty": 0.5,
+      "benefit": 0.02,
+      "cost": 1.5,
+      "write_pays": false
+    },
+    {
+      "cost_write": 1.0,
+      "noise_penalty": 1.0,
+      "benefit": 0.02,
+      "cost": 2.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 10.0,
+      "noise_penalty": 0.0,
+      "benefit": 0.02,
+      "cost": 10.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 10.0,
+      "noise_penalty": 0.1,
+      "benefit": 0.02,
+      "cost": 11.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 10.0,
+      "noise_penalty": 0.5,
+      "benefit": 0.02,
+      "cost": 15.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 10.0,
+      "noise_penalty": 1.0,
+      "benefit": 0.02,
+      "cost": 20.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 100.0,
+      "noise_penalty": 0.0,
+      "benefit": 0.02,
+      "cost": 100.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 100.0,
+      "noise_penalty": 0.1,
+      "benefit": 0.02,
+      "cost": 110.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 100.0,
+      "noise_penalty": 0.5,
+      "benefit": 0.02,
+      "cost": 150.0,
+      "write_pays": false
+    },
+    {
+      "cost_write": 100.0,
+      "noise_penalty": 1.0,
+      "benefit": 0.02,
+      "cost": 200.0,
+      "write_pays": false
+    }
+  ]
+}

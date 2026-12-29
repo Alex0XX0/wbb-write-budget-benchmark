@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "policy": "frozen+readout (a)",
+      "acc": 0.7395,
+      "writes": 0,
+      "wpi": 0.0
+    },
+    {
+      "policy": "full network σ=0 (b)",
+      "acc": 0.7245,
+      "writes": 1003520,
+      "wpi": 501.76
+    },
+    {
+      "policy": "full network σ=0.5 (c)",
+      "acc": 0.739,
+      "writes": 1003520,
+      "wpi": 501.76
+    }
+  ],
+  "n_inf": 2000,
+  "seconds": 30.5
+}

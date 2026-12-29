@@ -1,0 +1,33 @@
+* vteam_budget array N=4, E=2: 4 ячейки, каждая пишется до залипания
+.model vb vteam_budget E=2 v_set=0.45 v_on=0.5 v_off=-0.15 r_on=50 r_off=10k w_init=1.5n T_write=0.0055
+* источник 1: ячейка1 (3 попытки)
+Vs1 1 0 PWL(0 0 0.001 0.9 0.011 0 0.012 0.9 0.022 0 0.023 0.9 0.033 0)
+V1m 1 2 0
+N1 2 0 3 vb
+* источник 2: ячейка2 (2 попытки)
+Vs2 4 0 PWL(0 0 0.001 0.9 0.011 0 0.012 0.9 0.022 0)
+V2m 4 5 0
+N2 5 0 6 vb
+* источник 3: ячейка3 (3 попытки)
+Vs3 7 0 PWL(0 0 0.001 0.9 0.011 0 0.012 0.9 0.022 0 0.023 0.9 0.033 0)
+V3m 7 8 0
+N3 8 0 9 vb
+* источник 4: ячейка4 (4 попытки)
+Vs4 10 0 PWL(0 0 0.001 0.9 0.011 0 0.012 0.9 0.022 0 0.023 0.9 0.033 0 0.034 0.9 0.044 0)
+V4m 10 11 0
+N4 11 0 12 vb
+.tran 0.0001 0.05 uic
+.options reltol=1e-3 abstol=1e-12 vntol=1e-9
+.control
+pre_osdi data/jart-test/vteam_budget.osdi
+set numdgt=6
+set width=400
+run
+let c1 = v(3)
+let c2 = v(6)
+let c3 = v(9)
+let c4 = v(12)
+let total = c1 + c2 + c3 + c4
+print c1 c2 c3 c4 total > budget_array_out.txt
+.endc
+.end

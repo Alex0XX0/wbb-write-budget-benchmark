@@ -1,0 +1,59 @@
+// VTEAM: Voltage-Controlled ThrEshold Adaptive Memristor model
+// S. Kvatinsky et al., "VTEAM: A General Model for Voltage-Controlled Memristors",
+// IEEE TCAS-II 62(8), 2015. DOI: 10.1109/TCSII.2015.2433536
+//
+// Одна переменная состояния w (0..w_off), без внутренних узлов —
+// совместима с OpenVAF/OSDI в ngspice. Написана по статье для подключения
+// открытой компакт-модели ReRAM к ngspice через OpenVAF.
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module vteam(p, n);
+  inout p, n;
+  electrical p, n;
+
+  // Параметры VTEAM (типичный набор из статьи, табл. I)
+  parameter real v_on = 0.5;      // порог включения [V]
+  parameter real v_off = -0.15;   // порог выключения [V]
+  parameter real r_on = 50;       // сопротивление в состоянии ON [Ohm]
+  parameter real r_off = 10k;     // сопротивление в состоянии OFF [Ohm]
+  parameter real w_on = 0;        // нижняя граница w [m]
+  parameter real w_off = 3n;      // верхняя граница w [m]
+  parameter real k_on = -10;      // скорость ON [m/s]
+  parameter real k_off = 1e-4;    // скорость OFF [m/s]
+  parameter real alpha_on = 1;    // экспонента ON
+  parameter real alpha_off = 1;   // экспонента OFF
+  parameter real w_init = 1.5n;   // начальное состояние [m]
+
+  real w;      // переменная состояния
+  real dwdt;   // производная состояния
+  real r;      // текущее сопротивление
+
+  analog begin
+    @(initial_step) begin
+      w = w_init;
+    end
+
+    // Динамика состояния (кусочно-линейная по порогам VTEAM)
+    if (V(p, n) > v_on) begin
+      dwdt = k_on * pow((V(p, n) / v_on - 1.0), alpha_on) * (w_off - w) / (w_off - w_on);
+    end else if (V(p, n) < v_off) begin
+      dwdt = k_off * pow((V(p, n) / v_off - 1.0), alpha_off) * (w - w_on) / (w_off - w_on);
+    end else begin
+      dwdt = 0;
+    end
+
+    w = idt(dwdt, w_init);
+
+    // Ограничение состояния [w_on, w_off]
+    if (w < w_on) w = w_on;
+    if (w > w_off) w = w_off;
+
+    // Мемристивное сопротивление (линейная интерполяция)
+    r = r_on + (r_off - r_on) * (w - w_on) / (w_off - w_on);
+
+    // Ток через мемристор: i = v / R(w)
+    I(p, n) <+ V(p, n) / r;
+  end
+endmodule

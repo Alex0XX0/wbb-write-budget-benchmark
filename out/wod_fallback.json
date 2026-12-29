@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "policy": "readout_only",
+      "acc": 0.1885,
+      "writes": 0,
+      "wpi": 0.0
+    },
+    {
+      "policy": "wod_rf",
+      "acc": 0.4195,
+      "writes": 5140,
+      "wpi": 2.57,
+      "n_triggers": 2
+    },
+    {
+      "policy": "full",
+      "acc": 0.555,
+      "writes": 1028000,
+      "wpi": 514.0
+    }
+  ],
+  "n_inf": 2000,
+  "conf_threshold": 0.5,
+  "seconds": 11.8
+}

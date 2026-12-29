@@ -1,0 +1,21 @@
+{
+  "A": {
+    "ops": 1000000.0,
+    "energy_j": 0.001,
+    "wpi": 0.0,
+    "eos": 0.98
+  },
+  "B": {
+    "ops": 1000000.0,
+    "energy_j": 0.001,
+    "wpi": 1.0,
+    "eos": 0.55
+  },
+  "tops_per_watt": [
+    1000000000.0,
+    1000000000.0
+  ],
+  "verdict_tops_per_watt": "равны",
+  "verdict_wbb": "A лучше (WPI)",
+  "different_answer": true
+}

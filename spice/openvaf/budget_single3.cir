@@ -1,0 +1,14 @@
+* vteam_budget: ячейка напрямую, Vmeas 0V в серии (без делителя Rs)
+.model vb vteam_budget E=2 v_set=0.45 v_on=0.5 v_off=-0.15 r_on=50 r_off=10k w_init=1.5n T_write=0.01
+Vsig 1 0 PWL(0 0 0.001 0.9 0.011 0 0.012 0.9 0.022 0 0.023 0.9 0.033 0 0.034 0.9 0.044 0 0.045 0.9 0.055 0)
+Vmeas 1 2 0
+N1 2 0 3 vb
+.tran 0.0001 0.06 uic
+.options reltol=1e-3 abstol=1e-12 vntol=1e-9
+.control
+pre_osdi data/jart-test/vteam_budget.osdi
+set numdgt=6
+run
+print v(2) v(3) i(Vmeas) > budget_single3_out.txt
+.endc
+.end

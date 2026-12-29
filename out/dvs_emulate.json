@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "policy": "frozen",
+      "acc": 0.5455,
+      "writes": 0,
+      "wpi": 0.0
+    },
+    {
+      "policy": "readout_inc (буфер)",
+      "acc": 1.0,
+      "writes": 0,
+      "wpi": 0.0
+    },
+    {
+      "policy": "full + шум записи σ=0.2",
+      "acc": 1.0,
+      "writes": 281600,
+      "wpi": 1280.0
+    }
+  ],
+  "n_inf": 220,
+  "n_classes": 11,
+  "seconds": 26.6
+}

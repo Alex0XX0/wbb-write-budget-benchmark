@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "endurance": 10,
+      "shape": [
+        8,
+        8
+      ],
+      "n_cells": 64,
+      "budget_total": 640,
+      "attempted_writes": 320000,
+      "actual_writes": 640,
+      "conservation_holds": true,
+      "budget_used": 1.0,
+      "dead_fraction": 1.0
+    },
+    {
+      "endurance": 100,
+      "shape": [
+        8,
+        8
+      ],
+      "n_cells": 64,
+      "budget_total": 6400,
+      "attempted_writes": 320000,
+      "actual_writes": 6400,
+      "conservation_holds": true,
+      "budget_used": 1.0,
+      "dead_fraction": 1.0
+    },
+    {
+      "endurance": 1000,
+      "shape": [
+        8,
+        8
+      ],
+      "n_cells": 64,
+      "budget_total": 64000,
+      "attempted_writes": 320000,
+      "actual_writes": 64000,
+      "conservation_holds": true,
+      "budget_used": 1.0,
+      "dead_fraction": 1.0
+    },
+    {
+      "endurance": 10000,
+      "shape": [
+        8,
+        8
+      ],
+      "n_cells": 64,
+      "budget_total": 640000,
+      "attempted_writes": 320000,
+      "actual_writes": 320000,
+      "conservation_holds": true,
+      "budget_used": 0.5,
+      "dead_fraction": 0.0
+    },
+    {
+      "endurance": 1,
+      "shape": [
+        8,
+        8
+      ],
+      "n_cells": 64,
+      "budget_total": 64,
+      "attempted_writes": 320000,
+      "actual_writes": 64,
+      "conservation_holds": true,
+      "budget_used": 1.0,
+      "dead_fraction": 1.0
+    },
+    {
+      "policy": "readout_only",
+      "wpi": 0.0,
+      "n_inf": "inf",
+      "lhs": 0.0,
+      "rhs": "endurance (любое)",
+      "holds": true
+    }
+  ]
+}

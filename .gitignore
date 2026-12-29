@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv*/
+venv/
+.env
+
+# Tests / caches
+.hypothesis/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data and external tools (not distributed)
+data/*
+!data/README.md
+tla2tools.jar
+
+# Local IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local audit artifacts
+.multitool/
+*.log

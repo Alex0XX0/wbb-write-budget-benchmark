@@ -1,0 +1,90 @@
+{
+  "endurance": 100,
+  "rows": [
+    {
+      "kind": "readout_only_sram",
+      "n_adapt": 50,
+      "sigma": null,
+      "acc": 0.54,
+      "writes": 0
+    },
+    {
+      "kind": "readout_only_sram",
+      "n_adapt": 200,
+      "sigma": null,
+      "acc": 0.6435,
+      "writes": 0
+    },
+    {
+      "kind": "readout_only_sram",
+      "n_adapt": 1000,
+      "sigma": null,
+      "acc": 0.783,
+      "writes": 0
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 50,
+      "sigma": 0.0,
+      "acc": 0.543,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 50,
+      "sigma": 0.1,
+      "acc": 0.4865,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 50,
+      "sigma": 0.5,
+      "acc": 0.324,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 200,
+      "sigma": 0.0,
+      "acc": 0.648,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 200,
+      "sigma": 0.1,
+      "acc": 0.63,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 200,
+      "sigma": 0.5,
+      "acc": 0.4495,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 1000,
+      "sigma": 0.0,
+      "acc": 0.786,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 1000,
+      "sigma": 0.1,
+      "acc": 0.7605,
+      "writes": 100
+    },
+    {
+      "kind": "full_nvm",
+      "n_adapt": 1000,
+      "sigma": 0.5,
+      "acc": 0.5845,
+      "writes": 100
+    }
+  ],
+  "seconds": 38.5
+}

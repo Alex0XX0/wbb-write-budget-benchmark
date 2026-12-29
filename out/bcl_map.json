@@ -1,0 +1,76 @@
+{
+  "rows": [
+    {
+      "budget": 0,
+      "readout": 0.1885,
+      "wod_rf": 0.1885,
+      "full": 0.1885,
+      "best": "readout_only"
+    },
+    {
+      "budget": 10,
+      "readout": 0.1885,
+      "wod_rf": 0.1889,
+      "full": 0.1885,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 100,
+      "readout": 0.1885,
+      "wod_rf": 0.193,
+      "full": 0.1885,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 500,
+      "readout": 0.1885,
+      "wod_rf": 0.211,
+      "full": 0.1887,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 1000,
+      "readout": 0.1885,
+      "wod_rf": 0.2334,
+      "full": 0.1889,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 2000,
+      "readout": 0.1885,
+      "wod_rf": 0.2784,
+      "full": 0.1892,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 5140,
+      "readout": 0.1885,
+      "wod_rf": 0.4195,
+      "full": 0.1903,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 10000,
+      "readout": 0.1885,
+      "wod_rf": 0.4195,
+      "full": 0.1921,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 100000,
+      "readout": 0.1885,
+      "wod_rf": 0.4195,
+      "full": 0.2242,
+      "best": "wod_rf"
+    },
+    {
+      "budget": 1028000,
+      "readout": 0.1885,
+      "wod_rf": 0.4195,
+      "full": 0.555,
+      "best": "full"
+    }
+  ],
+  "source": "out/wod_fallback.json",
+  "note": "интерполяция при L<writes; один протокол (поток 0→10px); числа не смешиваются со stats.json"
+}

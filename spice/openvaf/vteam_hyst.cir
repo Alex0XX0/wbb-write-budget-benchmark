@@ -1,0 +1,15 @@
+* VTEAM hysteresis I-V: two triangles, balanced rates
+.model vtm vteam w_init=3n v_on=0.3 v_off=-0.3 r_on=1k r_off=40k w_on=0 w_off=3n k_on=1e-7 k_off=1e-7 alpha_on=1 alpha_off=1
+Vsig 1 0 PWL(0 0 1.0 1.0 2.0 0 3.0 -1.0 4.0 0 5.0 1.0 6.0 0 7.0 -1.0 8.0 0)
+Rs 1 2 100
+N1 2 0 vtm
+.tran 0.002 8.0 uic
+.options reltol=1e-3 abstol=1e-12 vntol=1e-9
+.control
+pre_osdi data/jart-test/vteam.osdi
+set numdgt=12
+run
+let i_mem = (v(1)-v(2))/100
+print v(1) i_mem > vteam_hyst_out.txt
+.endc
+.end

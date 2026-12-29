@@ -1,0 +1,52 @@
+{
+  "nvm": {
+    "n": 100,
+    "E": 100,
+    "budget": 10000
+  },
+  "policy": "WOD-RF: NVM until exhausted, then digital readout; k_nvm=k_dig=10 per adaptation every A=10 inferences",
+  "rows": [
+    {
+      "nvm_budget": 10000,
+      "nvm_writes": 10000,
+      "nvm_bu": 1.0,
+      "dig_budget": 100000000,
+      "dig_writes": 290000,
+      "dig_bu": 0.0029,
+      "lifetime_inf": 10000,
+      "t_nvm_exhaust": 10000,
+      "t_dig_exhaust": null,
+      "stopped_by": "nvm (readout continues)",
+      "invariant_ok": true,
+      "scenario": "dig_1e6 (SRAM-подобный)"
+    },
+    {
+      "nvm_budget": 10000,
+      "nvm_writes": 10000,
+      "nvm_bu": 1.0,
+      "dig_budget": 50000,
+      "dig_writes": 50000,
+      "dig_bu": 1.0,
+      "lifetime_inf": 60000,
+      "t_nvm_exhaust": 10000,
+      "t_dig_exhaust": 60000,
+      "stopped_by": "both",
+      "invariant_ok": true,
+      "scenario": "dig_500"
+    },
+    {
+      "nvm_budget": 10000,
+      "nvm_writes": 10000,
+      "nvm_bu": 1.0,
+      "dig_budget": 1000,
+      "dig_writes": 1000,
+      "dig_bu": 1.0,
+      "lifetime_inf": 11000,
+      "t_nvm_exhaust": 10000,
+      "t_dig_exhaust": 11000,
+      "stopped_by": "both",
+      "invariant_ok": true,
+      "scenario": "dig_10"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+ "e_write_J": 1e-09,
+ "landauer_J": 2.0709735e-21,
+ "ratio_to_landauer": 482864701069.32806,
+ "policies": {
+  "full": {
+   "conv": true,
+   "total": 80,
+   "budget": 80,
+   "invariant_ok": true,
+   "stuck_ok": true,
+   "max_cnt": 4.7,
+   "n_cells": 16
+  },
+  "readout": {
+   "conv": true,
+   "total": 0,
+   "budget": 80,
+   "invariant_ok": true,
+   "stuck_ok": true,
+   "max_cnt": 0.0,
+   "n_cells": 16
+  },
+  "random": {
+   "conv": true,
+   "total": 70,
+   "budget": 80,
+   "invariant_ok": true,
+   "stuck_ok": true,
+   "max_cnt": 4.7,
+   "n_cells": 16
+  },
+  "burst": {
+   "conv": true,
+   "total": 29,
+   "budget": 80,
+   "invariant_ok": true,
+   "stuck_ok": true,
+   "max_cnt": 4.7,
+   "n_cells": 16
+  }
+ }
+}

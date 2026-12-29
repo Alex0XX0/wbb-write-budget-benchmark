@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "n_adapt": 200,
+      "readout_acc": 0.6395,
+      "full_acc": 0.6395,
+      "delta_pp": 0.0,
+      "writes": 1000,
+      "wpi": 0.5
+    },
+    {
+      "n_adapt": 1000,
+      "readout_acc": 0.7825,
+      "full_acc": 0.7825,
+      "delta_pp": 0.0,
+      "writes": 1000,
+      "wpi": 0.5
+    },
+    {
+      "n_adapt": 4000,
+      "readout_acc": 0.843,
+      "full_acc": 0.843,
+      "delta_pp": 0.0,
+      "writes": 1000,
+      "wpi": 0.5
+    }
+  ],
+  "seconds": 81.1
+}

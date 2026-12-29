@@ -1,0 +1,14 @@
+{
+  "H": 256,
+  "T": 10,
+  "acc_frozen": 0.2045,
+  "acc_readout_inc": 0.176,
+  "acc_readout_replay": 0.758,
+  "acc_full_upper": 0.8345,
+  "writes_readout_inc": 0,
+  "writes_readout_replay": 0,
+  "writes_full_fscil_per_session": 2570,
+  "writes_full_fscil_total": 12850,
+  "n_inf": 2000,
+  "seconds": 24.9
+}
