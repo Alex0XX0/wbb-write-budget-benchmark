@@ -1,0 +1,29 @@
+{
+  "E": [
+    20,
+    30,
+    40,
+    50
+  ],
+  "p": [
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "trials": 2000,
+  "successes_per_trial": 140,
+  "theory": {
+    "mean_attempts": 181.74603174603175,
+    "var_attempts": 59.26240866717057
+  },
+  "simulation": {
+    "mean_attempts": 181.3805,
+    "var_attempts": 57.91767858929465
+  },
+  "checks": {
+    "mean_within_5se": true,
+    "var_within_50pct": true,
+    "p1_exact": true
+  }
+}

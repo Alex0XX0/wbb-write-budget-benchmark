@@ -79,6 +79,8 @@ Open source: license — `LICENSE`, contributing — `CONTRIBUTING.md`, citation
 | `RESEARCH-IDEAS-2026-11-30.md` | literature review: SPICE models (JART/VTEAM/PDK), readout-only, formal verification (CertiFlash/PRISM/Dafny), hardware (INA228/FRAM), law presentation — key ideas with links |
 | `metrics.py` | metric functions + unit tests of formulas |
 | `tests.py` | independent checks: **9/9** |
+| `write_verify.py` | **stage 13** (Theorem 12): write-verify — expected attempts `ΣE_i/p_i`, variance `ΣE_i(1−p_i)/p_i²`; 2000 trajectories |
+| `reliability.py` | **stage 13** (Theorem 13): random endurance — `E[B]=Σμ_i`, `Var(B)=Σσ_i²`, Cantelli bound, Weibull; 20 000 arrays |
 | `RESULTS.md` | results: tables, proofs, boundaries |
 
 ## Plan
@@ -208,9 +210,10 @@ consume the NVM budget, and the invariant holds component-wise. Formula A6
 (`min(w_i + h_i, E_i)`) is in `CLAIM-CHART.md`, `PATENT-CLAIMS.md` and
 `MATHEMATICAL-FOUNDATIONS.md`.
 
-Open questions: operational definition of a successful write via write-verify;
-ADC energy comparison; distinguish from "token write budget"; do not oversell
-the fallback as an MNIST effect.
+Open questions: ADC energy comparison; distinguish from "token write budget";
+do not oversell the fallback as an MNIST effect. Write-verify is defined in
+Theorem 12 (`write_verify.py`); stochastic endurance — Theorem 13
+(`reliability.py`).
 
 ## License and citation
 

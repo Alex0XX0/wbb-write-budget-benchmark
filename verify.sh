@@ -15,7 +15,7 @@ if ! command -v dafny >/dev/null 2>&1; then
   dotnet tool install --global dafny
   export PATH="$PATH:$HOME/.dotnet/tools"
 fi
-echo "[1/8] Dafny"
+echo "[1/9] Dafny"
 for f in spice/dafny_invariant.dfy spice/dafny_hetero.dfy spice/dafny_supermartingale.dfy spice/dafny_entropy.dfy; do
   out=$(dafny verify "$f" 2>&1 | tail -1)
   echo "  $f: $out"
@@ -31,42 +31,42 @@ if [ ! -x "$PY" ]; then
 fi
 
 # 3. Z3 + Hypothesis
-echo "[2/8] Z3 + Hypothesis"
+echo "[2/9] Z3 + Hypothesis"
 out=$("$PY" independent_audit.py 2>&1 | tee /tmp/wbb_audit.log | tail -1)
 grep -q "2/2" /tmp/wbb_audit.log || { echo "FAIL: independent_audit"; exit 1; }
 echo "  $out"
 
 # 4. Численные теоремы
-echo "[3/8] Формальные численные тесты"
+echo "[3/9] Формальные численные тесты"
 out=$("$PY" formal_tests.py 2>&1 | tail -1)
 echo "  $out"
 echo "$out" | grep -q "10/10" || { echo "FAIL: formal_tests"; exit 1; }
 
 # 5. Исчерпывающий перебор
-echo "[4/8] Исчерпывающий перебор"
+echo "[4/9] Исчерпывающий перебор"
 out=$("$PY" exhaustive_counterexample.py 2>&1 | tail -1)
 echo "  $out"
 echo "$out" | grep -q "контрпримеров не найдено" || { echo "FAIL: exhaustive"; exit 1; }
 
 # 6. Скрытые записи
-echo "[5/8] Hidden writes"
+echo "[5/9] Hidden writes"
 "$PY" hidden_writes.py >/tmp/wbb_hidden.log 2>&1
 echo "  $(tail -1 /tmp/wbb_hidden.log)"
 
 # 7. Кросс-валидация
-echo "[6/8] Cross-validation"
+echo "[6/9] Cross-validation"
 out=$("$PY" cross_validation.py 2>&1 | tail -1)
 echo "  $out"
 echo "$out" | grep -q "4/4" || { echo "FAIL: cross_validation"; exit 1; }
 
 # 8. Unit/behavior
-echo "[7/8] Unit/behavior"
+echo "[7/9] Unit/behavior"
 out=$("$PY" tests.py 2>&1 | tail -1)
 echo "  $out"
 echo "$out" | grep -q "9/9" || { echo "FAIL: tests"; exit 1; }
 
 # 9. TLA+
-echo "[8/8] TLA+"
+echo "[8/9] TLA+"
 if [ -f tla2tools.jar ]; then
   out=$(java -jar tla2tools.jar -config spec/WBBController.cfg spec/WBBController.tla 2>&1 | grep -E "No error|states generated|distinct states" | tr '\n' ' ')
   echo "  $out"
@@ -74,6 +74,15 @@ if [ -f tla2tools.jar ]; then
 else
   echo "  SKIP: tla2tools.jar нет"
 fi
+
+# 9. Новые теоремы: write-verify + reliability
+echo "[9/9] Write-verify + reliability"
+out=$("$PY" write_verify.py 2>&1 | tail -1)
+echo "  $out"
+echo "$out" | grep -q "WRITE_VERIFY_OK" || { echo "FAIL: write_verify"; exit 1; }
+out=$("$PY" reliability.py 2>&1 | tail -1)
+echo "  $out"
+echo "$out" | grep -q "RELIABILITY_OK" || { echo "FAIL: reliability"; exit 1; }
 
 echo "=============================================================="
 echo " ALL_OK"

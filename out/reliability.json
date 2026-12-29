@@ -1,0 +1,27 @@
+{
+  "N": 100,
+  "weibull": {
+    "k": 2.0,
+    "lambda": 100.0
+  },
+  "trials": 20000,
+  "theory": {
+    "mu_per_cell": 88.62269254527581,
+    "var_per_cell": 2146.018366025516,
+    "mu_sum": 8862.26925452758,
+    "var_sum": 214601.8366025516,
+    "sd_sum": 463.25137517610415,
+    "cantelli_tail": 0.2,
+    "delta": 926.5027503522083
+  },
+  "simulation": {
+    "mu_sum": 8864.438871360731,
+    "var_sum": 215053.42891142922,
+    "empirical_tail": 0.02075
+  },
+  "checks": {
+    "mean_within_2pct": true,
+    "var_within_12pct": true,
+    "tail_below_cantelli": true
+  }
+}

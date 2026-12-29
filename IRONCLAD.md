@@ -24,6 +24,7 @@ chmod +x verify.sh
 | 6 | cross_validation.py | **4/4** |
 | 7 | tests.py | **9/9** |
 | 8 | TLA+ TLC | **No error**, 27 distinct states |
+| 9 | write_verify.py + reliability.py | **T12/T13 OK** (`WRITE_VERIFY_OK` / `RELIABILITY_OK`) |
 
 ## Зависимости
 - Python 3.12, numpy, z3 (бинарник), java 21, dotnet 8.

@@ -79,6 +79,8 @@ Open source: лицензия — `LICENSE`, участие — `CONTRIBUTING.md
 | `RESEARCH-IDEAS-2026-11-30.md` | литературный обзор: SPICE-модели (JART/VTEAM/PDK), readout-only, формальная верификация (CertiFlash/PRISM/Dafny), железо (INA228/FRAM), оформление закона — ключевые идеи со ссылками |
 | `metrics.py` | функции метрик + юнит-тесты формул |
 | `tests.py` | независимые проверки: **9/9** |
+| `write_verify.py` | **13-й этап** (Теорема 12): write-verify — ожидаемые попытки `ΣE_i/p_i`, дисперсия `ΣE_i(1−p_i)/p_i²`; 2000 траекторий |
+| `reliability.py` | **13-й этап** (Теорема 13): случайный endurance — `E[B]=Σμ_i`, `Var(B)=Σσ_i²`, граница Кантелли, Weibull; 20 000 массивов |
 | `RESULTS.md` | итоги: таблицы, доказательства, границы |
 
 ## План работ
@@ -209,9 +211,9 @@ md5 проверены).
 (`min(w_i + h_i, E_i)`) внесена в `CLAIM-CHART.md`, `PATENT-CLAIMS.md` и
 `MATHEMATICAL-FOUNDATIONS.md`.
 
-Открытые вопросы: определить «успешную запись» через write-verify; сравнить
-энергию ADC; отграничиться от «token write budget»; не перепродавать
-fallback как эффект на MNIST.
+Открытые вопросы: сравнить энергию ADC; отграничиться от «token write budget»;
+не перепродавать fallback как эффект на MNIST. Write-verify определён в T12
+(`write_verify.py`); стохастический endurance — T13 (`reliability.py`).
 
 ## Лицензия и цитирование
 
