@@ -12,7 +12,7 @@ The repository turns the thesis into a measurable, testable protocol: metrics,
 formulas, an RRAM array emulator, three learning policies, independent checks,
 and result tables.
 
-**Central result:** the write-budget conservation law — **write-budget law**:
+**Central result:** the write-budget invariant — **write-budget law**:
 `total_writes ≤ N×E`. Alongside the law, a dimensionless metric **WPI (writes
 per inference)** is introduced. Preprint draft — `PREPRINT-PUBLIC.md`; full
 topic map — `RESEARCH-SYNTHESIS.md`.
@@ -52,8 +52,8 @@ Open source: license — `LICENSE`, contributing — `CONTRIBUTING.md`, citation
 | `RESEARCH-SYNTHESIS.md` | [stage 5] 6 deep literature reviews: topic map and gaps |
 | `PREPRINT.md` | [stage 6] preprint draft (EN) + appendices/patent note |
 | `sim_neuromorph.py` | [stage 7] virtual neuromorphic sandbox (50 days, all policies) |
-| `MATHEMATICAL-FOUNDATIONS.md` | [stage 8] axioms A1–A6 → theorems 1–8 → corollaries → predictions → boundaries |
-| `formal_tests.py` | [stage 8] theorem verifier (10/10) |
+| `MATHEMATICAL-FOUNDATIONS.md` | [stage 8 + 13] axioms A1–A6 → theorems 1–15 (T12–T15 added 2026-12-30; T5–T8 conditional/empirical, Rule 8 heuristic) → corollaries → predictions → boundaries |
+| `formal_tests.py` | [stage 8] 10 numerical/empirical checks (10/10; some read `out/*.json`; T6 uses fixed empirical ε=0.05) |
 | `predictive_tests.py` | [stage 8] predictions (4/4) |
 | `stress_tests.py` | [stage 8] boundary stress test (5/5) |
 | `cross_validation.py` | [stage 8] hardware cross-validation (4/4) |
@@ -81,6 +81,9 @@ Open source: license — `LICENSE`, contributing — `CONTRIBUTING.md`, citation
 | `tests.py` | independent checks: **9/9** |
 | `write_verify.py` | **stage 13** (Theorem 12): write-verify — expected attempts `ΣE_i/p_i`, variance `ΣE_i(1−p_i)/p_i²`; 2000 trajectories |
 | `reliability.py` | **stage 13** (Theorem 13): random endurance — `E[B]=Σμ_i`, `Var(B)=Σσ_i²`, Cantelli bound, Weibull; 20 000 arrays |
+| `theory_extra.py` | **stage 13** (Theorems 14–15): Gaussian noise and σ* for quadratic loss; Chernoff/Cantelli tails for write-verify; `THEORY_EXTRA_OK` |
+| `external_validity.py` | **stage 13**: external test outside MNIST (synthetic): readout-only dominates under noise, WOD-RF fallback fails outside MNIST; 10 seeds |
+| `out/*-2026-12-30.md` | 2026-12-30 reports: `theory-audit`, `empirical-audit`, `adversarial-audit`, `synthesis`; `out/theory-extra.json`, `out/external_validity-2026-12-30.json` |
 | `RESULTS.md` | results: tables, proofs, boundaries |
 
 ## Plan
@@ -97,6 +100,7 @@ Open source: license — `LICENSE`, contributing — `CONTRIBUTING.md`, citation
 10. Stage 3: self-check of the hypothesis, 6 vulnerabilities closed.
 11. Stage 4: FSCIL, SHD (event data), DVS, EoS/ASN recalculation.
 12. Stage 5: 6 deep reviews (topic map), hidden writes, FeFET, BCL.
+13. Stages 12–13: physical foundations, Dafny/Z3/TLA+, T12–T15, write-verify, stochastic endurance, external test, and 2026-12-30 audit.
 
 ## Running
 
@@ -155,8 +159,8 @@ python3 -m venv .venv-audit
 Requires: Python 3.12, `numpy`, `z3-solver`, `hypothesis` (see `requirements.txt`).
 
 `shd_wbb.py` requires `h5py` (optional: `pip install h5py`) and SHD data
-(`data/shd_train.npz`, `data/shd_test.npz` — download from zenkelab.org,
-md5 checked).
+(`data/shd_train.npz`, `data/shd_test.npz` — download from zenkelab.org).
+Datasets and their checksums are not shipped; see `data/README.md`.
 
 All results are written to `out/*.json`; summary — `RESULTS.md` (§4a, 6a, 6b).
 `AUDIT.md` is a Markdown list of closed vulnerabilities; it is not executable.
@@ -193,11 +197,12 @@ Wasting Asset", SGS/ESSENCE, DoRA.
 - `hidden_writes.py` — neighbor disturbance model (ring), per-cell
   `min(w_i+h_i, E_i)`, axiom A6; the formula in the text no longer contradicts
   the law.
-- `formal_tests.py` — T3 (first/all), T5–T8 from `out/*.json`, boundary test
-  with a real counterexample without A1.
+- `formal_tests.py` — T1–T8 + P1–P4; some checks read `out/*.json`, T6 uses
+  fixed empirical ε=0.05; boundary test with a real counterexample without A1.
 - `independent_audit.py` — Z3 without tautology: inductive step from per-cell
   bounds, per-cell cap, monotonicity.
-- `crossing.py` — removed duplicate σ=0, interpolation σ*≈0.005.
+- `crossing.py` — removed duplicate σ=0; interpolation of saved rows gives
+  σ*≈0.0056; rerunning σ=0.001/0.01 requires `data/mnist.npz`.
 - `bcl_map.py` — numbers from `out/wod_fallback.json`, curves depend on L.
 - `cross_validation.py` — TSMC k=1000 → 9.5 years (matches), Resch — an honest
   discrepancy (5 min → E≈286 at HfO2 ~1e6).
@@ -213,7 +218,25 @@ consume the NVM budget, and the invariant holds component-wise. Formula A6
 Open questions: ADC energy comparison; distinguish from "token write budget";
 do not oversell the fallback as an MNIST effect. Write-verify is defined in
 Theorem 12 (`write_verify.py`); stochastic endurance — Theorem 13
-(`reliability.py`).
+(`reliability.py`); T14/T15 — `theory_extra.py`.
+
+## Current state (2026-12-30)
+
+- Five independent streams (prior art, theory, empirical tests, red team,
+  synthesis): reports in `out/theory-audit-2026-12-30.md`,
+  `out/empirical-audit-2026-12-30.md`, `out/adversarial-audit-2026-12-30.md`,
+  `out/synthesis-2026-12-30.md`.
+- T14/T15 added; T8 is heuristic; P3/σ*≈0.0056 is an interpolation of saved
+  rows, recalculation needs `data/mnist.npz`.
+- `stats.py`: WPI = 513,000 writes / 2000 inferences = **256.5**; p-values are
+  exact paired t-tests (MNIST 2.65e-5, Fashion 1.995e-3); BCL table matches
+  `out/bcl_map.json`.
+- `external_validity.py`: readout-only dominates under noise; WOD-RF fallback
+  outside MNIST fails (0 triggers); `total ≤ ΣE` holds.
+- Limitations: `data/` is not bundled and no checksums are shipped; ADC energy,
+  SHD/DVS and P3 recalculation remain next steps.
+- `./verify.sh`: 7/7 runs ALL_OK, including MANIFEST (151 files, `.git`
+  excluded).
 
 ## License and citation
 
